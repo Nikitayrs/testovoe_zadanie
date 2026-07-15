@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кастнер — Кредит под залог автомобиля до 5 млн ₽</title>
+  <meta name="description" content="Получите деньги под залог автомобиля и продолжайте пользоваться машиной. Подбираем банки и финансовые решения под ваш автомобиль и ситуацию." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:      oklch(98% 0.003 245);
+      --surface: oklch(100% 0 0);
+      --fg:      oklch(18% 0.018 255);
+      --muted:   oklch(50% 0.015 255);
+      --border:  oklch(90% 0.008 255);
+      --accent:  oklch(52% 0.17 235);
+      --accent-soft: color-mix(in oklch, var(--accent) 14%, transparent);
+      --accent-dark: oklch(38% 0.14 235);
+      --fg-soft: color-mix(in oklch, var(--fg) 6%, transparent);
+      --white: #ffffff;
+      --star: oklch(78% 0.15 85);
+      --danger: oklch(54% 0.18 20);
+      --success: oklch(56% 0.16 155);
+      /* comparison section — dark theme tokens */
+      --comp-bg: #0B0F14;
+      --comp-card-bg: #12171D;
+      --comp-card-hl: #0F1914;
+      --comp-fg: #F2F4F7;
+      --comp-muted: #9AA4B2;
+      --comp-dim: #6B7280;
+      --comp-text-hl: #D1D5DB;
+      --comp-green: #22C55E;
+      --comp-green-hover: #16A34A;
+      --comp-green-active: #15803D;
+      --comp-border: rgba(255,255,255,0.06);
+      /* how-to section — light theme, green accent */
+      --how-green: #16A34A;
+      --how-green-hover: #15803D;
+      /* services section — dark green gradient */
+      --svc-bg: #0E7C6C;
+      --svc-grad: linear-gradient(135deg, #0E7C6C 0%, #0F8A72 45%, #129A78 100%);
+      --svc-overlay: linear-gradient(155deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 60%);
+      --svc-divider: rgba(255,255,255,0.35);
+      /* banks section — light blue-gray */
+      --bnk-bg: #EEF3FA;
+      --bnk-card-bg: var(--white);
+      --bnk-shadow: 0 6px 20px rgba(15,23,42,0.08);
+      --bnk-focus: #2563EB;
+      /* reviews section — light theme, blue accents */
+      --rev-heading: #0B3BDA;
+      --rev-badge-bg: #E8F0FF;
+      --rev-badge-text: #1D4ED8;
+      --rev-shadow: 0 10px 30px rgba(15,23,42,0.06);
+      --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-body:    'Roboto', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono:    ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+      --fs-h1: clamp(38px, 5.5vw, 68px);
+      --fs-h2: clamp(28px, 3.5vw, 44px);
+      --fs-h3: 22px;
+      --fs-lead: 18px;
+      --fs-body: 16px;
+      --fs-meta: 13px;
+      --gap-xs: 8px; --gap-sm: 12px; --gap-md: 20px;
+      --gap-lg: 32px; --gap-xl: 56px; --gap-2xl: 96px;
+      --container: 1120px;
+      --gutter: 32px;
+      --radius: 10px;
+      --radius-lg: 16px;
+      --header-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; }
+    p { text-wrap: pretty; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    ul { list-style: none; }
+
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    #hero .container { padding: 0; padding-top: 100px; padding-inline: 0; overflow: hidden; }
+    .section { padding-block: clamp(48px, 8vw, var(--gap-2xl)); }
+    .section + .section { border-top: 1px solid var(--border); }
+
+    .h1, h1 { font-family: var(--font-display); font-size: var(--fs-h1); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; }
+    .h2, h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -0.015em; font-weight: 700; }
+    .h3, h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
+    .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); max-width: 60ch; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: var(--gap-md);
+    }
+
+    /* ─── header ─── */
+    .topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--header-h);
+      background: color-mix(in oklch, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .topnav.scrolled { background: var(--surface); box-shadow: 0 2px 24px rgba(0,0,0,0.06); }
+    .topnav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter);
+    }
+    .topnav .logo {
+      font-family: var(--font-display); font-size: 20px; font-weight: 800;
+      letter-spacing: -0.02em; color: var(--fg);
+    }
+    .topnav nav { display: flex; gap: var(--gap-lg); }
+    .topnav nav a {
+      font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.2s;
+    }
+    .topnav nav a:hover { color: var(--fg); }
+    .topnav .nav-btn { display: none; }
+    .burger {
+      display: none; flex-direction: column; gap: 5px; background: none; padding: 4px;
+      width: 32px; cursor: pointer;
+    }
+    .burger span { display: block; height: 2px; background: var(--fg); border-radius: 2px; transition: 0.3s; }
+    .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ─── buttons ─── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: var(--radius); font-size: 15px; font-weight: 600;
+      font-family: var(--font-display); letter-spacing: -0.005em;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent); color: var(--white); border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: scale(1.02); }
+    .btn-secondary {
+      background: transparent; color: var(--fg); border: 1.5px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.02); }
+    .btn-outline {
+      background: transparent; color: var(--fg); border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+    .btn-pulse { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 40%, transparent); }
+      50% { box-shadow: 0 0 0 12px color-mix(in oklch, var(--accent) 0%, transparent); }
+    }
+
+    /* ─── slider ─── */
+    .slider { position: relative; overflow: hidden; height: 100%; min-height: 100vh; background: var(--bg); }
+    .slider-track { display: flex; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    .slider-slide {
+      min-width: 100%; height: 100%; padding: 0 40px; position: relative; display: flex; align-items: center;
+    }
+    .slider-slide:nth-child(1) { background-color: var(--bg); }
+    .slider-slide:nth-child(2) { background-color: var(--bg); }
+    .slider-slide:nth-child(3) { background-color: var(--bg); }
+    .slide-content {
+      position: relative; z-index: 2; max-width: 640px;
+    }
+    .slide-content h1 { color: var(--fg); margin-bottom: var(--gap-md); }
+    .slide-content .lead { color: var(--muted); margin-bottom: var(--gap-lg); }
+    .slide-checks { display: flex; flex-direction: column; gap: 10px; margin-bottom: var(--gap-lg); }
+    .slide-checks li {
+      display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--fg);
+    }
+    .slide-checks svg { flex-shrink: 0; color: var(--accent); }
+    .slide-cta { display: flex; gap: var(--gap-sm); flex-wrap: wrap; }
+    .slider-arrows { position: absolute; top: 50%; left: 0; right: 0; z-index: 3; transform: translateY(-50%); display: flex; justify-content: space-between; padding: 0 24px; pointer-events: none; }
+    .slider-arrow {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--surface);
+      border: 1px solid var(--border); color: var(--fg);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      pointer-events: auto; opacity: 0; transition: opacity 0.3s; cursor: pointer;
+    }
+    .slider:hover .slider-arrow { opacity: 1; }
+    .slider-arrow:hover { background: var(--accent-soft); }
+    .slider-dots {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 3;
+      display: flex; gap: 10px;
+    }
+    .slider-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--border);
+      border: none; cursor: pointer; transition: all 0.3s;
+    }
+    .slider-dot.active { background: var(--accent); transform: scale(1.3); }
+
+    /* ─── comparison section (dark theme, ref1) ─── */
+    .comparison-section {
+      background: var(--comp-bg); color: var(--comp-fg); padding-block: clamp(64px, 10vw, 120px);
+      border-top: none;
+    }
+    .comparison-section .section-num {
+      font-family: var(--font-mono); font-size: 13px; color: var(--comp-green); letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .comparison-section h2 { color: var(--comp-fg); }
+    .comparison-section .lead { color: var(--comp-muted); }
+    .comp-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch;
+    }
+    .comp-card {
+      background: var(--comp-card-bg); border: 1px solid var(--comp-border); border-radius: 16px;
+      padding: 28px 24px; display: flex; flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+    .comp-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.35); border-color: rgba(255,255,255,0.12); }
+    .comp-card.highlighted {
+      background: var(--comp-card-hl); border-color: rgba(34,197,94,0.3);
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.15), 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .comp-card.highlighted:hover { border-color: rgba(34,197,94,0.5); }
+    .comp-card-header {
+      font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 20px;
+      color: var(--comp-fg);
+    }
+    .comp-card.highlighted .comp-card-header { color: var(--comp-green); }
+    .comp-badge {
+      position: absolute; top: -12px; right: 20px;
+      background: var(--comp-green); color: var(--comp-bg); font-size: 11px; font-weight: 700;
+      padding: 5px 14px; border-radius: 10px; font-family: var(--font-display);
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .comp-list {
+      list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1;
+      counter-reset: comp-item;
+    }
+    .comp-list li {
+      display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline;
+      font-size: 15px; line-height: 1.45; color: var(--comp-muted);
+    }
+    .comp-list li::before {
+      counter-increment: comp-item;
+      content: "0" counter(comp-item);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--comp-dim);
+      text-align: right;
+    }
+    .comp-card.highlighted .comp-list li::before { color: var(--comp-green); }
+    .comp-card.highlighted .comp-list li { color: var(--comp-text-hl); }
+    .comp-result {
+      margin-top: 20px; padding: 12px 16px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      background: rgba(255,255,255,0.04); color: var(--comp-fg); text-align: center;
+    }
+    .comp-card.highlighted .comp-result {
+      background: rgba(34,197,94,0.1); color: var(--comp-green); border: 1px solid rgba(34,197,94,0.25);
+    }
+    .comp-footnote {
+      font-size: 13px; color: var(--comp-dim); line-height: 1.55; margin-top: 24px;
+    }
+    .btn-green {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 10px; font-size: 16px; font-weight: 600;
+      font-family: var(--font-display); letter-spacing: -0.005em;
+      background: var(--comp-green); color: var(--comp-bg); border: none;
+      transition: all 0.12s ease; cursor: pointer;
+    }
+    .btn-green:hover { background: var(--comp-green-hover); }
+    .btn-green:active { transform: scale(0.97); background: var(--comp-green-active); }
+    .btn-green.btn-pulse { animation: greenPulse 2s infinite; }
+    @keyframes greenPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+      50% { box-shadow: 0 0 0 14px rgba(34,197,94,0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .comp-card, .comp-card:hover { transform: none; transition: none; }
+      .btn-green.btn-pulse { animation: none; }
+    }
+    @media (max-width: 1199px) { .comp-grid { gap: 16px; } }
+    @media (max-width: 991px) { .comp-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 767px) { .comp-grid { grid-template-columns: 1fr; } }
+
+    /* ─── how-to section (ref2 — light theme, green accent) ─── */
+    .how-to-section {
+      background: var(--white); padding-block: clamp(64px, 10vw, 120px);
+    }
+    .how-to-section .how-title {
+      font-family: var(--font-display); font-size: clamp(22px, 3vw, 28px); font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg); margin-bottom: 8px;
+    }
+    .how-to-section .how-subtitle {
+      font-size: 18px; font-weight: 500; color: var(--muted); margin-bottom: 32px;
+    }
+    .how-text {
+      font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 100%;
+      display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px;
+    }
+    .how-media-stats {
+      display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: start;
+    }
+    .how-photo {
+      border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+      aspect-ratio: 16/11; background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-family: var(--font-mono); font-size: 13px;
+    }
+    .how-kpi-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px;
+    }
+    .how-kpi-item {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .how-kpi-num {
+      font-family: var(--font-display); font-size: clamp(32px, 4vw, 40px); font-weight: 700;
+      color: var(--how-green); line-height: 1; font-variant-numeric: tabular-nums;
+    }
+    .how-kpi-label {
+      font-size: 14px; color: var(--muted); line-height: 1.4; max-width: 20ch;
+    }
+    .btn-how {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 10px; font-size: 16px; font-weight: 600;
+      font-family: var(--font-display); letter-spacing: -0.005em;
+      background: var(--how-green); color: var(--white); border: none;
+      transition: all 0.12s ease; cursor: pointer;
+    }
+    .btn-how:hover { background: var(--how-green-hover); }
+    .btn-how:active { transform: scale(0.97); }
+    @media (prefers-reduced-motion: reduce) {
+      .how-kpi-num { transition: none; }
+    }
+    @media (max-width: 1199px) {
+      .how-media-stats { gap: 28px; }
+    }
+    @media (max-width: 991px) {
+      .how-media-stats { grid-template-columns: 1fr; }
+      .how-photo { aspect-ratio: 16/9; }
+    }
+    @media (max-width: 767px) {
+      .how-kpi-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    /* ─── quiz ─── */
+    .quiz-wrap { max-width: 680px; margin: 0 auto; }
+    .quiz-progress { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: var(--gap-xl); overflow: hidden; }
+    .quiz-progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s; width: 0%; }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; }
+    .quiz-step h3 { margin-bottom: 8px; }
+    .quiz-step .step-label { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; font-family: var(--font-display); }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: var(--gap-lg); }
+    .quiz-opt {
+      display: flex; align-items: center; padding: 14px 18px; border: 1.5px solid var(--border);
+      border-radius: var(--radius); font-size: 15px; background: var(--surface); cursor: pointer;
+      transition: all 0.2s; text-align: left; width: 100%;
+    }
+    .quiz-opt:hover { border-color: var(--accent); }
+    .quiz-opt.selected { background: var(--accent); color: var(--white); border-color: var(--accent); }
+    .quiz-nav { display: flex; gap: var(--gap-sm); justify-content: flex-end; }
+    .quiz-nav .btn-next:disabled { opacity: 0.4; cursor: not-allowed; background: var(--border); border-color: var(--border); color: var(--muted); }
+    .quiz-nav .btn-next:disabled:hover { transform: none; }
+
+    /* ─── final screen ─── */
+    .quiz-final { display: none; }
+    .quiz-final.active { display: block; }
+    .quiz-final-list { margin: var(--gap-md) 0; display: flex; flex-direction: column; gap: 8px; }
+    .quiz-final-list li { display: flex; gap: 8px; font-size: 15px; color: var(--muted); }
+    .quiz-final-list li::before { content: '●'; color: var(--accent); font-size: 8px; margin-top: 6px; }
+    .quiz-success { display: none; text-align: center; }
+    .quiz-success.active { display: block; }
+    .quiz-success .success-icon { font-size: 48px; color: var(--success); margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .input {
+      width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); color: var(--fg); font: inherit; font-size: 15px;
+      transition: border-color 0.2s;
+    }
+    .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .input.error { border-color: var(--danger); }
+    .field-error { font-size: 12px; color: var(--danger); display: none; }
+    .field-error.visible { display: block; }
+
+    /* ─── services section (ref3 — dark green gradient) ─── */
+    .services-section {
+      background: var(--svc-grad);
+      color: var(--white); padding-block: clamp(64px, 10vw, 120px);
+      position: relative; overflow: hidden;
+    }
+    .services-section::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(155deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 60%);
+    }
+    .services-section::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(25deg, transparent 48%, rgba(255,255,255,0.03) 49%, transparent 51%),
+        linear-gradient(115deg, transparent 68%, rgba(255,255,255,0.04) 69%, transparent 71%);
+    }
+    .services-section .container { position: relative; z-index: 1; }
+    .services-section h2 {
+      font-family: var(--font-display); font-size: clamp(22px, 3vw, 28px); font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--white); margin-bottom: 32px;
+    }
+    .svc-grid {
+      display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 18px;
+    }
+    .svc-item {
+      display: flex; gap: 14px; align-items: center;
+      opacity: 0; transform: translateY(12px); transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .svc-item.visible { opacity: 1; transform: translateY(0); }
+    .svc-item:hover .svc-text { color: var(--white); }
+    .svc-num {
+      font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 28px); font-weight: 700;
+      font-variant-numeric: tabular-nums; color: var(--white); line-height: 1;
+    }
+    .svc-divider {
+      height: 1px; width: 30px; background: var(--svc-divider); align-self: center;
+      transition: opacity 0.15s;
+    }
+    .svc-item:hover .svc-divider { opacity: 1; }
+    .svc-text {
+      font-size: 16px; font-weight: 500; color: rgba(255,255,255,0.85);
+      line-height: 1.4; transition: color 0.15s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .svc-item { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 1199px) { .svc-grid { column-gap: 48px; } }
+    @media (max-width: 991px) {
+      .svc-grid { column-gap: 32px; }
+      .svc-num { font-size: 24px; }
+    }
+    @media (max-width: 767px) {
+      .svc-grid { grid-template-columns: 1fr; row-gap: 20px; }
+    }
+
+    /* ─── banks section (ref4 — light blue-gray) ─── */
+    .banks-section {
+      background: var(--bnk-bg); padding-block: clamp(64px, 10vw, 120px);
+    }
+    .banks-section .bnk-prefix {
+      font-family: var(--font-mono); font-size: 13px; color: var(--how-green); letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .banks-section h2 { margin-bottom: 12px; }
+    .banks-section .lead { color: var(--muted); margin-bottom: 32px; max-width: 48ch; }
+    .bnk-grid {
+      display: flex; flex-wrap: wrap; gap: 16px;
+    }
+    .bnk-card {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bnk-card-bg); border-radius: 14px;
+      padding: 14px 20px; box-shadow: var(--bnk-shadow);
+      flex: 1 1 220px; max-width: 280px; min-width: 200px;
+      transition: box-shadow 0.18s ease; opacity: 0; transform: translateY(8px);
+    }
+    .bnk-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.18s ease; }
+    .bnk-card:hover { box-shadow: 0 10px 28px rgba(15,23,42,0.14); }
+    .bnk-card:focus-visible { outline: 2px solid var(--bnk-focus); outline-offset: 2px; }
+    .bnk-logo {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: var(--fg-soft); display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--muted);
+    }
+    .bnk-name {
+      font-size: 15px; font-weight: 600; color: var(--fg); line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bnk-card { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 360px) {
+      .bnk-card { flex: 1 1 100%; max-width: none; }
+    }
+
+    /* ─── reviews section (ref5 — light theme, blue accents) ─── */
+    .reviews-section {
+      background: var(--white); padding-block: clamp(64px, 10vw, 120px);
+    }
+    .reviews-section .rev-prefix {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .reviews-section h2 { color: var(--rev-heading); margin-bottom: 12px; }
+    .reviews-section .lead { color: var(--muted); margin-bottom: 32px; max-width: 48ch; }
+    .rev-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .rev-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--rev-shadow);
+      display: flex; flex-direction: column; gap: 16px;
+      transition: box-shadow 0.18s ease;
+    }
+    .rev-card:hover { box-shadow: 0 16px 40px rgba(15,23,42,0.1); }
+    .rev-card:focus-within { outline: 2px solid var(--bnk-focus); outline-offset: 2px; }
+    .rev-header { display: flex; align-items: center; justify-content: space-between; }
+    .rev-badge {
+      font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 8px;
+      background: var(--rev-badge-bg); color: var(--rev-badge-text);
+    }
+    .rev-stars {
+      display: flex; gap: 2px; color: var(--star); font-size: 16px;
+    }
+    .rev-body {
+      font-size: 15px; line-height: 1.6; color: var(--fg);
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+      transition: max-height 0.2s ease;
+    }
+    .rev-body.expanded { -webkit-line-clamp: unset; display: block; }
+    .rev-more {
+      font-size: 14px; font-weight: 600; color: var(--rev-heading); background: none; border: none;
+      cursor: pointer; padding: 0; align-self: flex-start; font-family: var(--font-display);
+    }
+    .rev-more:hover { text-decoration: underline; }
+    .rev-author {
+      display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .rev-avatar {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: var(--rev-badge-bg); color: var(--rev-badge-text);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 14px;
+    }
+    .rev-meta { font-size: 14px; color: var(--muted); line-height: 1.3; }
+    .rev-meta strong { color: var(--fg); }
+    @media (max-width: 1199px) { .rev-grid { gap: 16px; } }
+    @media (max-width: 991px) { .rev-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 767px) { .rev-grid { grid-template-columns: 1fr; } }
+
+    /* ─── faq ─── */
+    .faq-list { max-width: 800px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      padding: 20px 0; background: none; text-align: left; font-size: 17px; font-weight: 600;
+      font-family: var(--font-display); color: var(--fg); cursor: pointer;
+    }
+    .faq-q:hover { color: var(--accent); }
+    .faq-icon {
+      flex-shrink: 0; width: 24px; height: 24px; transition: transform 0.3s;
+      color: var(--muted); margin-left: 12px;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--accent); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 0;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 0 20px; }
+    .faq-a p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+    /* ─── footer ─── */
+    .site-footer {
+      background: oklch(22% 0.02 255); color: rgba(255,255,255,0.7); padding: clamp(48px, 8vw, 80px) 0 40px;
+    }
+    .site-footer .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-xl); }
+    .footer-brand { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+    .footer-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .footer-form .input { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: var(--white); }
+    .footer-form .input::placeholder { color: rgba(255,255,255,0.4); }
+    .footer-form .input:focus { border-color: var(--accent); }
+    .footer-bottom { margin-top: var(--gap-xl); padding-top: var(--gap-md); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--gap-sm); font-size: 13px; }
+    .footer-bottom a { color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* ─── back to top ─── */
+    .back-top {
+      position: fixed; bottom: 32px; right: 32px; z-index: 50;
+      width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--white);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15); opacity: 0; pointer-events: none;
+      transition: opacity 0.3s; cursor: pointer;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .back-top:hover { background: var(--accent-dark); }
+
+    /* ─── responsive ─── */
+    @media (max-width: 920px) {
+      .topnav nav { display: none; }
+      .topnav .nav-btn { display: none; }
+      .burger { display: flex; }
+      .topnav .nav-btn.mobile { display: block; }
+      .topnav nav.open {
+        display: flex; flex-direction: column; position: absolute; top: var(--header-h);
+        left: 0; right: 0; background: var(--surface); padding: 16px var(--gutter);
+        gap: var(--gap-sm); border-bottom: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      }
+      .comp-grid { grid-template-columns: 1fr; }
+      .site-footer .footer-grid { grid-template-columns: 1fr; }
+      .slider { height: auto; min-height: 80vh; }
+      .slide-content { padding: 80px 0 60px; }
+      .slide-cta { flex-direction: column; }
+      .slide-cta .btn { width: 100%; }
+      .quiz-wrap { padding: 0; }
+      .slider-arrow { width: 36px; height: 36px; font-size: 16px; }
+    }
+    @media (max-width: 480px) {
+      .comp-card { padding: 24px 20px; }
+      .back-top { bottom: 16px; right: 16px; width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topnav" data-od-id="topnav">
+    <div class="topnav-inner">
+      <a href="#hero" class="logo" data-od-id="logo">Кастнер</a>
+      <nav id="mainNav" data-od-id="main-nav">
+        <a href="#how-to">Как получить</a>
+        <a href="#banks">Банки-партнёры</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <button class="btn btn-sm btn-primary nav-btn" onclick="scrollToEl('quiz')">Получить консультацию</button>
+      <button class="burger" id="burgerBtn" aria-label="Меню" data-od-id="burger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Блок 1: Слайдер -->
+    <section class="slider" id="hero" data-od-id="hero-slider">
+      <div class="container">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slider-slide">
+            <div class="slide-content">
+              <h1>Кредит под залог автомобиля до 5&nbsp;млн&nbsp;₽</h1>
+              <p class="lead">Получите деньги под залог автомобиля и продолжайте пользоваться машиной каждый день. Подбираем банки и финансовые решения под ваш автомобиль и ситуацию.</p>
+              <ul class="slide-checks">
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Автомобиль остается у вас</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> До 5 млн ₽ на любые цели</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> 55+ банков и финансовых организаций</li>
+              </ul>
+              <div class="slide-cta">
+                <button class="btn btn-primary" onclick="scrollToEl('quiz')">Подобрать условия</button>
+                <button class="btn btn-secondary" onclick="scrollToEl('footer')">Получить консультацию</button>
+              </div>
+            </div>
+          </div>
+          <div class="slider-slide">
+            <div class="slide-content">
+              <h1>Нужны деньги, но продавать автомобиль не хочется?</h1>
+              <p class="lead">Автозалог позволяет получить финансирование без продажи автомобиля и поиска покупателя.</p>
+              <ul class="slide-checks">
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Машина остается в пользовании</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Деньги можно использовать на любые цели</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Подбираем решение под ваш автомобиль</li>
+              </ul>
+              <div class="slide-cta">
+                <button class="btn btn-primary" onclick="scrollToEl('quiz')">Подобрать условия</button>
+                <button class="btn btn-secondary" onclick="scrollToEl('footer')">Получить консультацию</button>
+              </div>
+            </div>
+          </div>
+          <div class="slider-slide">
+            <div class="slide-content">
+              <h1>Банк отказал в обычном кредите?</h1>
+              <p class="lead">Наличие автомобиля позволяет рассмотреть дополнительные варианты финансирования.</p>
+              <ul class="slide-checks">
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Работаем со сложными случаями</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Помогаем после отказов</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Подбираем банки под конкретную ситуацию</li>
+              </ul>
+              <div class="slide-cta">
+                <button class="btn btn-primary" onclick="scrollToEl('quiz')">Подобрать условия</button>
+                <button class="btn btn-secondary" onclick="scrollToEl('footer')">Получить консультацию</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-arrows">
+        <button class="slider-arrow" id="prevSlide" aria-label="Назад">‹</button>
+        <button class="slider-arrow" id="nextSlide" aria-label="Вперёд">›</button>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- Блок 2: Сравнение трёх сценариев (ref1 — тёмная тема) -->
+    <section class="comparison-section" data-od-id="comparison">
+      <div class="container">
+        <div style="margin-bottom:40px;">
+          <p class="section-num">02</p>
+          <h2>Когда деньги нужны сейчас, обычно рассматривают 3 варианта</h2>
+          <p class="lead" style="margin-top:12px;">Сравните подходы и выберите тот, который позволит решить задачу без лишних потерь</p>
+        </div>
+        <div class="comp-grid">
+          <article class="comp-card" data-od-id="comp-card-sell">
+            <div class="comp-card-header">Продать автомобиль</div>
+            <ol class="comp-list">
+              <li>Нужно искать покупателя и ждать сделку</li>
+              <li>Часто приходится снижать цену</li>
+              <li>После продажи остался без автомобиля</li>
+              <li>Вернуть машину после продажи не получится</li>
+            </ol>
+            <div class="comp-result">Деньги есть, автомобиля нет</div>
+          </article>
+          <article class="comp-card" data-od-id="comp-card-loan">
+            <div class="comp-card-header">Взять обычный кредит</div>
+            <ol class="comp-list">
+              <li>Возможен отказ при нестабильном доходе</li>
+              <li>Одобренной суммы может не хватить</li>
+              <li>Стоимость автомобиля не учитывается как актив</li>
+              <li>Несколько отказов ухудшают кредитную историю</li>
+            </ol>
+            <div class="comp-result">Деньги могут не решить задачу полностью</div>
+          </article>
+          <article class="comp-card highlighted" data-od-id="comp-card-pledge">
+            <span class="comp-badge">Рекомендуем</span>
+            <div class="comp-card-header">Использовать автомобиль как залог</div>
+            <ol class="comp-list">
+              <li>Автомобиль остаётся в пользовании</li>
+              <li>Можно получить более крупную сумму</li>
+              <li>Больше вариантов одобрения, чем по кредиту</li>
+              <li>Деньги можно использовать на любые цели</li>
+            </ol>
+            <div class="comp-result">Сохраняете автомобиль и получаете финансирование</div>
+          </article>
+        </div>
+        <p class="comp-footnote">Кредит под залог автомобиля — это способ получить деньги, не расставаясь с автомобилем и не теряя время на поиски других решений.</p>
+        <div style="margin-top:24px;">
+          <button class="btn-green btn-pulse" onclick="scrollToEl('quiz')">Узнать условия</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3: Как получить + преимущества (ref2) -->
+    <section class="how-to-section" id="how-to" data-od-id="how-to">
+      <div class="container">
+        <h2 class="how-title">Как получить потребительский кредит?</h2>
+        <p class="how-subtitle">И почему стоит обратиться именно к нам?</p>
+        <div class="how-text">
+          <p>Мы сотрудничаем с разными банками, поэтому помогаем оформить кредит на подходящих условиях быстрее и с большей вероятностью одобрения.</p>
+          <p>Мы — официальный кредитный брокер: защищаем от навязанных услуг и скрытых комиссий, сопровождаем на всех этапах.</p>
+          <p>Работаем прозрачно: без предоплаты, вознаграждение — за результат.</p>
+          <p>Делаем предварительную оценку, подбираем банки, готовим пакет документов, ведём переговоры.</p>
+          <p>Если банк отказывает, предложим легальные альтернативы с безопасным оформлением.</p>
+          <p>Мы — ваш финансовый представитель, который отстаивает ваши интересы.</p>
+        </div>
+        <div class="how-media-stats" data-od-id="how-media-stats">
+          <figure class="how-photo" aria-label="Консультация по кредиту: менеджер и клиенты пожимают руки">
+            <span>Фото: консультация в офисе</span>
+          </figure>
+          <ul class="how-kpi-grid" aria-label="Ключевые показатели">
+            <li class="how-kpi-item" data-od-id="kpi-days" aria-label="1–2 дня на одобрение кредита">
+              <span class="how-kpi-num"><span class="counter" data-target="2">0</span></span>
+              <span class="how-kpi-label">1–2 дня на одобрение кредита</span>
+            </li>
+            <li class="how-kpi-item" data-od-id="kpi-clients" aria-label="Более 1100 клиентов осуществили свои цели за 2022 год">
+              <span class="how-kpi-num"><span class="counter" data-target="1100">0</span></span>
+              <span class="how-kpi-label">Более 1100 клиентов осуществили свои цели за 2022 год</span>
+            </li>
+            <li class="how-kpi-item" data-od-id="kpi-volume" aria-label="Выдано кредитов на сумму более 1 млрд рублей за 2022 год">
+              <span class="how-kpi-num"><span class="counter" data-target="1">0</span> млрд</span>
+              <span class="how-kpi-label">Выдано кредитов на сумму более 1 млрд рублей за 2022 год</span>
+            </li>
+            <li class="how-kpi-item" data-od-id="kpi-banks" aria-label="У нас более 25 банков-партнёров">
+              <span class="how-kpi-num"><span class="counter" data-target="25">0</span></span>
+              <span class="how-kpi-label">У нас более 25 банков‑партнёров</span>
+            </li>
+          </ul>
+        </div>
+        <div style="margin-top:32px;">
+          <button class="btn-how" onclick="scrollToEl('quiz')">Получить консультацию</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Квиз -->
+    <section class="section" id="quiz" data-od-id="quiz" style="background:var(--surface);">
+      <div class="container">
+        <div class="quiz-wrap">
+          <div style="text-align:center;margin-bottom:40px;">
+            <h2>Проверим, какие банки готовы рассматривать ваш автомобиль</h2>
+            <p class="lead" style="margin-top:12px;">Ответьте на несколько вопросов об автомобиле и своей ситуации. Это поможет предварительно оценить доступные варианты кредитования под залог авто.</p>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgress"></div></div>
+          <div id="quizSteps">
+            <div class="quiz-step active" data-step="1">
+              <div class="step-label">Шаг 1 из 5</div>
+              <h3>Какая ситуация больше всего похожа на вашу?</h3>
+              <div class="quiz-options" data-name="situation">
+                <button class="quiz-opt" data-value="car_old">Автомобиль уже не новый</button>
+                <button class="quiz-opt" data-value="need_daily">Машина нужна каждый день, продавать не хочу</button>
+                <button class="quiz-opt" data-value="had_refusal">Уже был отказ по кредиту</button>
+                <button class="quiz-opt" data-value="need_large">Нужна крупная сумма</button>
+                <button class="quiz-opt" data-value="exploring">Просто изучаю варианты</button>
+              </div>
+            </div>
+            <div class="quiz-step" data-step="2">
+              <div class="step-label">Шаг 2 из 5</div>
+              <h3>Какой автомобиль планируем оценивать?</h3>
+              <div class="quiz-options" data-name="car_type">
+                <button class="quiz-opt" data-value="foreign">Иномарка</button>
+                <button class="quiz-opt" data-value="chinese">Китайский автомобиль</button>
+                <button class="quiz-opt" data-value="domestic">Отечественный автомобиль</button>
+                <button class="quiz-opt" data-value="commercial">Коммерческий транспорт</button>
+              </div>
+            </div>
+            <div class="quiz-step" data-step="3">
+              <div class="step-label">Шаг 3 из 5</div>
+              <h3>Что может вызвать вопросы у банка?</h3>
+              <div class="quiz-options" data-name="concerns">
+                <button class="quiz-opt" data-value="mileage">Большой пробег</button>
+                <button class="quiz-opt" data-value="in_credit">Автомобиль еще в кредите</button>
+                <button class="quiz-opt" data-value="age">Возраст автомобиля</button>
+                <button class="quiz-opt" data-value="dont_know">Не знаю</button>
+                <button class="quiz-opt" data-value="none">Ничего из перечисленного</button>
+              </div>
+            </div>
+            <div class="quiz-step" data-step="4">
+              <div class="step-label">Шаг 4 из 5</div>
+              <h3>На какую сумму рассчитываете?</h3>
+              <div class="quiz-options" data-name="amount">
+                <button class="quiz-opt" data-value="up_to_500k">До 500 000 ₽</button>
+                <button class="quiz-opt" data-value="up_to_1m">До 1 млн ₽</button>
+                <button class="quiz-opt" data-value="up_to_3m">До 3 млн ₽</button>
+                <button class="quiz-opt" data-value="over_3m">Более 3 млн ₽</button>
+              </div>
+            </div>
+            <div class="quiz-step" data-step="5">
+              <div class="step-label">Шаг 5 из 5</div>
+              <h3>Что хотите понять в первую очередь?</h3>
+              <div class="quiz-options" data-name="goal">
+                <button class="quiz-opt" data-value="car_suitable">Подходит ли автомобиль для залога</button>
+                <button class="quiz-opt" data-value="how_much">Сколько денег можно получить</button>
+                <button class="quiz-opt" data-value="which_banks">Какие банки готовы рассматривать заявку</button>
+                <button class="quiz-opt" data-value="worth_it">Стоит ли вообще подавать заявку</button>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn-outline btn-sm" id="quizPrev" style="display:none;">← Назад</button>
+            <button class="btn btn-primary btn-sm btn-next" id="quizNext" disabled>Далее</button>
+          </div>
+
+          <div class="quiz-final" id="quizFinal">
+            <h2>Предварительная оценка готова</h2>
+            <p style="color:var(--muted);margin-top:12px;">Мы уже можем предварительно оценить вашу ситуацию и подобрать подходящие варианты кредитования под залог автомобиля. Поможем понять:</p>
+            <ul class="quiz-final-list">
+              <li>подходит ли автомобиль для оформления залога;</li>
+              <li>какую сумму можно рассматривать;</li>
+              <li>какие банки готовы работать с вашей ситуацией;</li>
+              <li>что может повлиять на итоговые условия.</li>
+            </ul>
+            <form id="finalForm" style="display:flex;flex-direction:column;gap:16px;margin-top:24px;" novalidate>
+              <div class="field">
+                <label>Имя</label>
+                <input type="text" class="input" id="finalName" placeholder="Ваше имя" required />
+                <span class="field-error" id="finalNameErr">Введите имя (минимум 2 буквы)</span>
+              </div>
+              <div class="field">
+                <label>Телефон</label>
+                <input type="tel" class="input" id="finalPhone" placeholder="+7 (___) ___-__-__" required />
+                <span class="field-error" id="finalPhoneErr">Введите полный номер телефона (11 цифр)</span>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Получить варианты под залог автомобиля</button>
+            </form>
+          </div>
+          <div class="quiz-success" id="quizSuccess">
+            <div class="success-icon">✓</div>
+            <h2>Спасибо!</h2>
+            <p style="color:var(--muted);margin-top:12px;">Мы свяжемся с вами в ближайшее время</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 4: Наш комплекс услуг (ref3) -->
+    <section class="services-section" data-od-id="services">
+      <div class="container">
+        <h2>Наш комплекс услуг включает в себя</h2>
+        <ol class="svc-grid" data-od-id="services-grid">
+          <li class="svc-item" data-od-id="svc-item-1">
+            <span class="svc-num">01</span>
+            <span class="svc-divider" role="presentation"></span>
+            <span class="svc-text">Анализ документов</span>
+          </li>
+          <li class="svc-item" data-od-id="svc-item-2">
+            <span class="svc-num">02</span>
+            <span class="svc-divider" role="presentation"></span>
+            <span class="svc-text">Оценка кредитной истории, финансовых возможностей клиента и других нюансов</span>
+          </li>
+          <li class="svc-item" data-od-id="svc-item-3">
+            <span class="svc-num">03</span>
+            <span class="svc-divider" role="presentation"></span>
+            <span class="svc-text">Выбор оптимальной программы</span>
+          </li>
+          <li class="svc-item" data-od-id="svc-item-4">
+            <span class="svc-num">04</span>
+            <span class="svc-divider" role="presentation"></span>
+            <span class="svc-text">Проведение расчётов, анализ схемы погашения ссуды</span>
+          </li>
+          <li class="svc-item" data-od-id="svc-item-5">
+            <span class="svc-num">05</span>
+            <span class="svc-divider" role="presentation"></span>
+            <span class="svc-text">Консультирование по особенностям кредитования в конкретной финансовой организации</span>
+          </li>
+          <li class="svc-item" data-od-id="svc-item-6">
+            <span class="svc-num">06</span>
+            <span class="svc-divider" role="presentation"></span>
+            <span class="svc-text">Подготовка необходимых документов, составление заявки</span>
+          </li>
+          <li class="svc-item" data-od-id="svc-item-7">
+            <span class="svc-num">07</span>
+            <span class="svc-divider" role="presentation"></span>
+            <span class="svc-text">Подача документов в банк</span>
+          </li>
+          <li class="svc-item" data-od-id="svc-item-8">
+            <span class="svc-num">08</span>
+            <span class="svc-divider" role="presentation"></span>
+            <span class="svc-text">Участие в процессе подписания договора</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Блок 5: Банки-партнёры (ref4) -->
+    <section class="banks-section" id="banks" data-od-id="banks">
+      <div class="container">
+        <p class="bnk-prefix">04 Партнёры</p>
+        <h2>Работаем с 55+ ведущими банками</h2>
+        <p class="lead">Прямые отношения и аккредитация — подаём заявки официально, без посредников</p>
+        <div class="bnk-grid" data-od-id="banks-grid">
+          <div class="bnk-card" data-od-id="bnk-1"><div class="bnk-logo" aria-hidden="true">С</div><span class="bnk-name">Сбербанк</span></div>
+          <div class="bnk-card" data-od-id="bnk-2"><div class="bnk-logo" aria-hidden="true">А</div><span class="bnk-name">Альфа-Банк</span></div>
+          <div class="bnk-card" data-od-id="bnk-3"><div class="bnk-logo" aria-hidden="true">В</div><span class="bnk-name">ВТБ</span></div>
+          <div class="bnk-card" data-od-id="bnk-4"><div class="bnk-logo" aria-hidden="true">Т</div><span class="bnk-name">Тинькофф Банк</span></div>
+          <div class="bnk-card" data-od-id="bnk-5"><div class="bnk-logo" aria-hidden="true">О</div><span class="bnk-name">Банк «Открытие»</span></div>
+          <div class="bnk-card" data-od-id="bnk-6"><div class="bnk-logo" aria-hidden="true">Г</div><span class="bnk-name">Газпромбанк</span></div>
+          <div class="bnk-card" data-od-id="bnk-7"><div class="bnk-logo" aria-hidden="true">С</div><span class="bnk-name">Совкомбанк</span></div>
+          <div class="bnk-card" data-od-id="bnk-8"><div class="bnk-logo" aria-hidden="true">Р</div><span class="bnk-name">Райффайзенбанк</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок: Отзывы (ref5) -->
+    <section class="reviews-section" id="reviews" data-od-id="reviews">
+      <div class="container">
+        <p class="rev-prefix">07.5 Отзывы</p>
+        <h2>Что говорят клиенты, которым мы помогли</h2>
+        <p class="lead">Реальные истории людей, которые получили одобрение после отказов</p>
+        <div class="rev-grid" data-od-id="reviews-grid">
+          <article class="rev-card" itemscope itemtype="https://schema.org/Review" data-od-id="rev-card-1">
+            <div class="rev-header">
+              <span class="rev-badge">Рефинансирование</span>
+              <div class="rev-stars" aria-label="Оценка: 5 из 5">★★★★★</div>
+            </div>
+            <div class="rev-body" id="revBody1" itemprop="reviewBody">Обратился в Кастнер после отказа в трёх банках. Ребята разобрались в ситуации, нашли банк, который одобрил заявку под залог моего автомобиля. Машина осталась у меня, деньги получил через 2 дня. Очень благодарен за профессиональный подход и оперативность.</div>
+            <button class="rev-more" aria-expanded="false" aria-controls="revBody1" data-rev="revBody1">Читать полностью</button>
+            <div class="rev-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <div class="rev-avatar" aria-hidden="true">АК</div>
+              <div class="rev-meta"><strong itemprop="name">Алексей К.</strong><br>Москва — март 2025</div>
+            </div>
+          </article>
+          <article class="rev-card" itemscope itemtype="https://schema.org/Review" data-od-id="rev-card-2">
+            <div class="rev-header">
+              <span class="rev-badge">Кредит для бизнеса</span>
+              <div class="rev-stars" aria-label="Оценка: 5 из 5">★★★★★</div>
+            </div>
+            <div class="rev-body" id="revBody2" itemprop="reviewBody">Нужна была крупная сумма на развитие бизнеса. Продавать машину не хотелось — она нужна каждый день. В Кастнере подобрали программу под залог, получил 2,5 млн, продолжаю ездить. Спасибо за помощь и индивидуальный подход!</div>
+            <button class="rev-more" aria-expanded="false" aria-controls="revBody2" data-rev="revBody2">Читать полностью</button>
+            <div class="rev-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <div class="rev-avatar" aria-hidden="true">МС</div>
+              <div class="rev-meta"><strong itemprop="name">Михаил С.</strong><br>Санкт-Петербург — январь 2025</div>
+            </div>
+          </article>
+          <article class="rev-card" itemscope itemtype="https://schema.org/Review" data-od-id="rev-card-3">
+            <div class="rev-header">
+              <span class="rev-badge">Кредит наличными</span>
+              <div class="rev-stars" aria-label="Оценка: 5 из 5">★★★★★</div>
+            </div>
+            <div class="rev-body" id="revBody3" itemprop="reviewBody">Думал, что с моей кредитной историей никто не одобрит. В Кастнере честно сказали, какие есть шансы и в каких банках. Подали одну заявку — одобрили. Спасибо за профессионализм и честность на каждом этапе!</div>
+            <button class="rev-more" aria-expanded="false" aria-controls="revBody3" data-rev="revBody3">Читать полностью</button>
+            <div class="rev-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <div class="rev-avatar" aria-hidden="true">ЕН</div>
+              <div class="rev-meta"><strong itemprop="name">Елена Н.</strong><br>Казань — февраль 2025</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 6: FAQ -->
+    <section class="section" id="faq" data-od-id="faq">
+      <div class="container">
+        <div style="text-align:center;max-width:36ch;margin:0 auto 48px;">
+          <h2>Часто задаваемые вопросы</h2>
+        </div>
+        <div class="faq-list" data-od-id="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" aria-expanded="true">
+              <span>Как происходит оценка автомобиля?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a"><p>Оценка проводится по рыночной стоимости автомобиля с учётом года выпуска, пробега, состояния и ликвидности модели. Мы помогаем предварительно оценить автомобиль по открытым данным и подбираем банки, которые работают с конкретными марками и возрастом авто.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Обязательно ли оставлять автомобиль на стоянке банка?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a"><p>Нет. При оформлении кредита под залог автомобиля в большинстве банков-партнёров автомобиль остаётся в вашем пользовании. Вы продолжаете ездить на нём каждый день. Автомобиль выступает обеспечением по кредиту, но физически не изымается.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Сколько времени занимает оформление?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a"><p>Средний срок получения решения — 1–3 дня. В некоторых случаях предварительное решение можно получить в день обращения. Финальное оформление зависит от конкретного банка, но обычно занимает не более 2–3 рабочих дней после подачи полного пакета документов.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Что делать, если автомобиль в кредите?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a"><p>Автомобиль в действующем кредите усложняет, но не исключает возможность получения нового финансирования. Мы анализируем остаток задолженности и рыночную стоимость автомобиля. Некоторые банки готовы рассматривать такие случаи при условии, что остаток кредита существенно меньше стоимости авто.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Какие документы нужны для оформления?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a"><p>Базовый пакет: паспорт, ПТС (паспорт транспортного средства), СТС (свидетельство о регистрации), водительское удостоверение. В зависимости от банка могут потребоваться дополнительные документы — мы заранее предупредим, что именно нужно подготовить.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Есть ли скрытые комиссии и страховки?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a"><p>Мы работаем прозрачно: все условия, ставки и возможные дополнительные расходы обсуждаются до подачи заявки. Страхование автомобиля (КАСКО) может быть условием некоторых банков — мы заранее предупреждаем об этом и помогаем подобрать программу без обязательных страховок, если это важно для вас.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Что будет, если не выплатить кредит?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a"><p>В случае систематической невыплаты банк имеет право обратить взыскание на залоговый автомобиль. Мы помогаем подобрать комфортный график платежей и сумму, чтобы минимизировать такие риски. Если возникают временные трудности — рекомендуем сразу связаться с банком для обсуждения реструктуризации.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Можно ли оформить кредит на автомобиль старше 10 лет?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a"><p>Да, некоторые банки-партнёры работают с автомобилями старше 10 лет. Возраст — один из факторов, но не единственный. Важны также ликвидность модели, рыночная стоимость и общее состояние автомобиля. Мы подскажем, в каких банках выше вероятность одобрения для возрастного автомобиля.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer" data-od-id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Кастнер</div>
+          <p style="font-size:14px;line-height:1.6;max-width:36ch;">Кредитный брокер. Помогаем получить финансирование под залог автомобиля на выгодных условиях.</p>
+        </div>
+        <div>
+          <p style="font-weight:600;color:var(--white);margin-bottom:12px;">Получить консультацию</p>
+          <form class="footer-form" id="footerForm" novalidate>
+            <input type="text" class="input" id="ftName" placeholder="Имя" style="flex:1;min-width:140px;" required />
+            <input type="tel" class="input" id="ftPhone" placeholder="+7 (___) ___-__-__" style="flex:1;min-width:180px;" required />
+            <button type="submit" class="btn btn-primary btn-sm">Отправить</button>
+          </form>
+          <div id="footerFormSuccess" style="display:none;color:var(--success);margin-top:8px;font-size:14px;">Спасибо! Мы свяжемся с вами в ближайшее время.</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Кастнер</span>
+        <a href="#" target="_blank" rel="noopener">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+  <button class="back-top" id="backTop" aria-label="Наверх" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    /* ─── helper ─── */
+    function scrollToEl(id){
+      var el = document.getElementById(id);
+      if(el){ var top = el.getBoundingClientRect().top + window.pageYOffset - 72; window.scrollTo({top: top, behavior: 'smooth'}); }
+    }
+
+    /* ─── header scroll ─── */
+    (function(){
+      var nav = document.querySelector('.topnav');
+      var ticking = false;
+      window.addEventListener('scroll', function(){
+        if(!ticking){ requestAnimationFrame(function(){
+          nav.classList.toggle('scrolled', window.scrollY > 20);
+          ticking = false;
+        }); ticking = true; }
+      });
+      /* smooth scroll with header offset */
+      document.querySelectorAll('a[href^="#"]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          var t = document.querySelector(this.getAttribute('href'));
+          if(t){
+            e.preventDefault();
+            var top = t.getBoundingClientRect().top + window.pageYOffset - 72;
+            window.scrollTo({top: top, behavior: 'smooth'});
+          }
+        });
+      });
+    })();
+
+    /* ─── burger ─── */
+    (function(){
+      var btn = document.getElementById('burgerBtn');
+      var nav = document.getElementById('mainNav');
+      btn.addEventListener('click', function(){
+        btn.classList.toggle('open'); nav.classList.toggle('open');
+      });
+      nav.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){ btn.classList.remove('open'); nav.classList.remove('open'); });
+      });
+    })();
+
+    /* ─── slider ─── */
+    (function(){
+      var track = document.getElementById('sliderTrack');
+      var slides = track.querySelectorAll('.slider-slide');
+      var dotsC = document.getElementById('sliderDots');
+      var total = slides.length;
+      var cur = 0, auto, paused = false;
+      slides.forEach(function(_,i){
+        var d = document.createElement('button'); d.className = 'slider-dot' + (i===0?' active':'');
+        d.addEventListener('click', function(){ goTo(i); resetAuto(); });
+        dotsC.appendChild(d);
+      });
+      var dots = dotsC.querySelectorAll('.slider-dot');
+      function goTo(i){
+        cur = ((i%total)+total)%total;
+        track.style.transform = 'translateX(-' + (cur*100) + '%)';
+        dots.forEach(function(d,j){ d.classList.toggle('active', j===cur); });
+        animateSlide(slides[cur]);
+      }
+      function animateSlide(slide){
+        var els = slide.querySelectorAll('h1, .lead, .slide-checks, .slide-cta');
+        els.forEach(function(el){ el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; });
+        setTimeout(function(){ els[0].style.opacity = '1'; els[0].style.transform = 'translateX(0)'; els[0].style.transition = 'all 0.5s ease'; }, 100);
+        setTimeout(function(){ els[1].style.opacity = '1'; els[1].style.transform = 'translateY(0)'; els[1].style.transition = 'all 0.5s ease'; }, 300);
+        setTimeout(function(){ els[2].style.opacity = '1'; els[2].style.transform = 'translateY(0)'; els[2].style.transition = 'all 0.5s ease'; }, 500);
+        setTimeout(function(){ els[3].style.opacity = '1'; els[3].style.transform = 'translateY(0)'; els[3].style.transition = 'all 0.5s ease'; }, 700);
+      }
+      function resetAuto(){ clearInterval(auto); auto = setInterval(function(){ if(!paused) goTo(cur+1); }, 5000); }
+      animateSlide(slides[0]);
+      auto = setInterval(function(){ if(!paused) goTo(cur+1); }, 5000);
+      document.getElementById('prevSlide').addEventListener('click', function(){ goTo(cur-1); resetAuto(); });
+      document.getElementById('nextSlide').addEventListener('click', function(){ goTo(cur+1); resetAuto(); });
+      document.querySelector('.slider').addEventListener('mouseenter', function(){ paused = true; });
+      document.querySelector('.slider').addEventListener('mouseleave', function(){ paused = false; });
+      /* swipe */
+      var startX = 0;
+      track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; });
+      track.addEventListener('touchend', function(e){
+        var diff = startX - e.changedTouches[0].clientX;
+        if(Math.abs(diff) > 50){ goTo(cur + (diff>0?1:-1)); resetAuto(); }
+      });
+    })();
+
+    /* ─── counter animation ─── */
+    (function(){
+      var counters = document.querySelectorAll('.counter');
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          var el = entry.target;
+          var target = parseInt(el.getAttribute('data-target'));
+          var dur = 1500, step = target/(dur/16), current = 0;
+          var timer = setInterval(function(){
+            current += step;
+            if(current >= target){ el.textContent = target; clearInterval(timer); }
+            else { el.textContent = Math.floor(current); }
+          }, 16);
+          observer.unobserve(el);
+        });
+      }, {threshold:0.5});
+      counters.forEach(function(c){ observer.observe(c); });
+    })();
+
+    /* ─── services fade-in ─── */
+    (function(){
+      var items = document.querySelectorAll('.svc-item');
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry, i){
+          if(!entry.isIntersecting) return;
+          setTimeout(function(){ entry.target.classList.add('visible'); }, i * 60);
+          observer.unobserve(entry.target);
+        });
+      }, {threshold:0.2});
+      items.forEach(function(item){ observer.observe(item); });
+    })();
+
+    /* ─── banks fade-in ─── */
+    (function(){
+      var cards = document.querySelectorAll('.bnk-card');
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry, i){
+          if(!entry.isIntersecting) return;
+          setTimeout(function(){ entry.target.classList.add('visible'); }, i * 40);
+          observer.unobserve(entry.target);
+        });
+      }, {threshold:0.15});
+      cards.forEach(function(c){ observer.observe(c); });
+    })();
+
+    /* ─── quiz ─── */
+    (function(){
+      var steps = document.querySelectorAll('.quiz-step');
+      var progress = document.getElementById('quizProgress');
+      var nextBtn = document.getElementById('quizNext');
+      var prevBtn = document.getElementById('quizPrev');
+      var final = document.getElementById('quizFinal');
+      var success = document.getElementById('quizSuccess');
+      var currentStep = 0;
+      var answers = {};
+      var totalSteps = steps.length;
+
+      function showStep(i){
+        steps.forEach(function(s){ s.classList.remove('active'); });
+        steps[i].classList.add('active');
+        progress.style.width = ((i+1)/totalSteps*100) + '%';
+        prevBtn.style.display = i===0 ? 'none' : '';
+        if(i < totalSteps - 1){
+          nextBtn.style.display = ''; nextBtn.textContent = 'Далее';
+          var sel = steps[i].querySelector('.quiz-opt.selected');
+          nextBtn.disabled = !sel;
+        } else {
+          nextBtn.textContent = 'Завершить';
+          nextBtn.style.display = '';
+          var sel2 = steps[i].querySelector('.quiz-opt.selected');
+          nextBtn.disabled = !sel2;
+        }
+        currentStep = i;
+      }
+
+      document.querySelectorAll('.quiz-options').forEach(function(group){
+        group.addEventListener('click', function(e){
+          var opt = e.target.closest('.quiz-opt');
+          if(!opt) return;
+          group.querySelectorAll('.quiz-opt').forEach(function(o){ o.classList.remove('selected'); });
+          opt.classList.add('selected');
+          answers[group.getAttribute('data-name')] = opt.getAttribute('data-value');
+          nextBtn.disabled = false;
+        });
+      });
+
+      nextBtn.addEventListener('click', function(){
+        if(currentStep < totalSteps - 1){
+          showStep(currentStep + 1);
+        } else {
+          document.getElementById('quizSteps').style.display = 'none';
+          final.classList.add('active');
+          nextBtn.style.display = 'none';
+          prevBtn.style.display = 'none';
+          document.querySelector('.quiz-progress').style.display = 'none';
+        }
+      });
+
+      prevBtn.addEventListener('click', function(){
+        if(currentStep > 0) showStep(currentStep - 1);
+      });
+
+      showStep(0);
+
+      /* phone mask */
+      function maskPhone(input){
+        input.addEventListener('input', function(){
+          var val = this.value.replace(/\D/g,'');
+          if(val.length===0){ this.value = ''; return; }
+          if(val[0]!=='7'&&val[0]!=='8') val = '7' + val;
+          if(val[0]==='8') val = '7' + val.slice(1);
+          val = val.slice(0,11);
+          var masked = '+7';
+          if(val.length>1) masked += ' (' + val.slice(1,4);
+          if(val.length>=4) masked += ') ' + val.slice(4,7);
+          if(val.length>=7) masked += '-' + val.slice(7,9);
+          if(val.length>=9) masked += '-' + val.slice(9,11);
+          this.value = masked;
+        });
+      }
+      maskPhone(document.getElementById('finalPhone'));
+      maskPhone(document.getElementById('ftPhone'));
+
+      /* validation */
+      function validateName(v){ return /^[а-яёА-ЯЁa-zA-Z]{2,}/.test(v); }
+      function validatePhone(v){ return v.replace(/\D/g,'').length >= 11; }
+
+      function showErr(field,err){ field.classList.add('error'); err.classList.add('visible'); }
+      function hideErr(field,err){ field.classList.remove('error'); err.classList.remove('visible'); }
+
+      /* final form */
+      document.getElementById('finalForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var name = document.getElementById('finalName');
+        var phone = document.getElementById('finalPhone');
+        var valid = true;
+        if(!validateName(name.value)){ showErr(name, document.getElementById('finalNameErr')); valid = false; }
+        else { hideErr(name, document.getElementById('finalNameErr')); }
+        if(!validatePhone(phone.value)){ showErr(phone, document.getElementById('finalPhoneErr')); valid = false; }
+        else { hideErr(phone, document.getElementById('finalPhoneErr')); }
+        if(valid){
+          final.classList.remove('active');
+          success.classList.add('active');
+        }
+      });
+
+      /* footer form */
+      document.getElementById('footerForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var name = document.getElementById('ftName');
+        var phone = document.getElementById('ftPhone');
+        var valid = true;
+        if(!validateName(name.value)){ name.style.borderColor = 'var(--danger)'; valid = false; }
+        else { name.style.borderColor = ''; }
+        if(!validatePhone(phone.value)){ phone.style.borderColor = 'var(--danger)'; valid = false; }
+        else { phone.style.borderColor = ''; }
+        if(valid){
+          this.style.display = 'none';
+          document.getElementById('footerFormSuccess').style.display = 'block';
+        }
+      });
+
+      /* blur validation */
+      document.getElementById('finalName').addEventListener('blur', function(){
+        if(!validateName(this.value) && this.value.length>0) showErr(this, document.getElementById('finalNameErr'));
+        else hideErr(this, document.getElementById('finalNameErr'));
+      });
+      document.getElementById('finalPhone').addEventListener('blur', function(){
+        if(!validatePhone(this.value) && this.value.length>0) showErr(this, document.getElementById('finalPhoneErr'));
+        else hideErr(this, document.getElementById('finalPhoneErr'));
+      });
+    })();
+
+    /* ─── reviews read-more ─── */
+    (function(){
+      document.querySelectorAll('.rev-more').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var body = document.getElementById(this.getAttribute('data-rev'));
+          var expanded = body.classList.toggle('expanded');
+          this.setAttribute('aria-expanded', expanded);
+          this.textContent = expanded ? 'Свернуть' : 'Читать полностью';
+        });
+      });
+    })();
+
+    /* ─── faq accordion ─── */
+    (function(){
+      document.querySelectorAll('.faq-q').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var item = this.parentElement;
+          var wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(function(i){
+            i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+          });
+          if(!wasOpen){ item.classList.add('open'); this.setAttribute('aria-expanded','true'); }
+        });
+      });
+    })();
+
+    /* ─── back to top ─── */
+    (function(){
+      var btn = document.getElementById('backTop');
+      var ticking = false;
+      window.addEventListener('scroll', function(){
+        if(!ticking){ requestAnimationFrame(function(){
+          btn.classList.toggle('visible', window.scrollY > window.innerHeight);
+          ticking = false;
+        }); ticking = true; }
+      });
+    })();
+  </script>
+</body>
+</html>
